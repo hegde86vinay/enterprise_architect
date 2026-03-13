@@ -1,0 +1,85 @@
+{
+  "options": [
+    {
+      "name": "Modular Monolith",
+      "summary": "A single deployable application with strong internal module boundaries, shared data management, and a simplified operational model.",
+      "strengths": [
+        "Fastest path to initial delivery",
+        "Simpler debugging and deployment model",
+        "Lower platform and operational overhead",
+        "Good fit when domain boundaries are still stabilizing"
+      ],
+      "weaknesses": [
+        "Independent scaling is limited",
+        "Loose governance can lead to coupling over time",
+        "Large releases may become risky if modular boundaries erode"
+      ],
+      "risks": [
+        "Teams may accidentally create tight coupling between modules.",
+        "Future extraction to services can be expensive if interfaces are not kept clean.",
+        "A single runtime failure can affect the broader application if isolation is weak."
+      ],
+      "scores": {
+        "delivery_speed": 5,
+        "scalability": 3,
+        "operational_simplicity": 5,
+        "cost_efficiency": 5,
+        "security_compliance": 4
+      }
+    },
+    {
+      "name": "Layered Microservices",
+      "summary": "A set of independently deployable services around business capabilities, connected through APIs and asynchronous messaging where appropriate.",
+      "strengths": [
+        "Supports independent scaling and deployment",
+        "Aligns well with domain ownership across teams",
+        "Improves fault isolation between bounded contexts",
+        "Works well when integrations and service contracts are well defined"
+      ],
+      "weaknesses": [
+        "Higher distributed systems complexity",
+        "Requires mature observability and deployment practices",
+        "Cross-service workflows can be harder to reason about"
+      ],
+      "risks": [
+        "Operational complexity can outpace the team's capacity.",
+        "Network and contract failures introduce new reliability concerns.",
+        "Poor service boundaries can create more complexity than value."
+      ],
+      "scores": {
+        "delivery_speed": 3,
+        "scalability": 5,
+        "operational_simplicity": 2,
+        "cost_efficiency": 3,
+        "security_compliance": 4
+      }
+    },
+    {
+      "name": "Serverless Event-Driven",
+      "summary": "A managed cloud-native architecture using event triggers, managed services, and short-lived compute for asynchronous or bursty workflows.",
+      "strengths": [
+        "Elastic scaling for bursty demand",
+        "Reduced server management overhead",
+        "Strong fit for asynchronous business processes",
+        "Can lower idle infrastructure cost"
+      ],
+      "weaknesses": [
+        "Vendor coupling can increase",
+        "Local development and debugging may be harder",
+        "Long-running or highly stateful workflows need extra design care"
+      ],
+      "risks": [
+        "Vendor-specific services can reduce portability.",
+        "Cold starts and distributed tracing gaps may affect user experience.",
+        "Complex event choreography can become difficult to govern."
+      ],
+      "scores": {
+        "delivery_speed": 4,
+        "scalability": 5,
+        "operational_simplicity": 4,
+        "cost_efficiency": 4,
+        "security_compliance": 3
+      }
+    }
+  ]
+}
